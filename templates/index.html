@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Playlist Maker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <div class="container">
+        <div class="logo">🎵</div>
+        <h1>Playlist Maker</h1>
+        <p class="subtitle">Transform your song lists into Spotify playlists</p>
+        
+        <a href="/login" class="spotify-btn">
+            <span>🎧</span>
+            Login with Spotify
+        </a>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📁</div>
+                <h3>Easy Upload</h3>
+                <p>Simply upload a .txt file with your song list</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <h3>Smart Search</h3>
+                <p>Automatically matches songs to Spotify tracks</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✨</div>
+                <h3>Instant Playlists</h3>
+                <p>Creates your playlist in seconds</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

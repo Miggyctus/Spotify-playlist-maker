@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist Created! - Spotify Playlist Maker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <div class="container">
+        <div class="success-animation">
+            <div class="logo success">✅</div>
+        </div>
+        
+        <h1 class="success-title">Playlist Created!</h1>
+        <p class="subtitle">Your songs have been successfully added to Spotify</p>
+        
+        <div class="success-stats">
+            <div class="stat-item">
+                <div class="stat-number" id="song-count">40</div>
+                <div class="stat-label">Songs Added</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-number">🎵</div>
+                <div class="stat-label">Ready to Play</div>
+            </div>
+        </div>
+        
+        <div class="success-message">
+            <div class="message-icon">🎉</div>
+            <p>Your playlist is now available in your Spotify library!</p>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="https://open.spotify.com" class="spotify-btn" target="_blank">
+                <span>🎧</span>
+                Open Spotify
+            </a>
+            <a href="/" class="secondary-btn">
+                <span>🔄</span>
+                Create Another Playlist
+            </a>
+        </div>
+        
+        <div class="features success-features">
+            <div class="feature">
+                <div class="feature-icon">🚀</div>
+                <h3>Lightning Fast</h3>
+                <p>Your playlist was created in seconds using advanced matching algorithms</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>High Accuracy</h3>
+                <p>Smart search technology found the best matches for your songs</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate the success elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate the success logo
+            const logo = document.querySelector('.logo.success');
+            setTimeout(() => {
+                logo.style.transform = 'scale(1.2)';
+                logo.style.background = 'linear-gradient(135deg, #10B981, #059669)';
+            }, 500);
+            
+            // Animate the stats
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach((stat, index) => {
+                setTimeout(() => {
+                    stat.style.transform = 'scale(1.1)';
+                    stat.style.color = '#1DB954';
+                }, 800 + (index * 200));
+            });
+            
+            // Confetti effect (simple version)
+            createConfetti();
+        });
+
+        function createConfetti() {
+            const colors = ['#1DB954', '#1ed760', '#10B981', '#059669'];
+            const confettiContainer = document.createElement('div');
+            confettiContainer.style.position = 'fixed';
+            confettiContainer.style.top = '0';
+            confettiContainer.style.left = '0';
+            confettiContainer.style.width = '100%';
+            confettiContainer.style.height = '100%';
+            confettiContainer.style.pointerEvents = 'none';
+            confettiContainer.style.zIndex = '1000';
+            document.body.appendChild(confettiContainer);
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'absolute';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '6px';
+                    confetti.style.height = '6px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.animation = `fall ${2 + Math.random() * 3}s linear forwards`;
+                    confettiContainer.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 50);
+            }
+
+            // Remove confetti container after animation
+            setTimeout(() => {
+                confettiContainer.remove();
+            }, 6000);
+        }
+
+        // Add CSS for confetti animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                0% {
+                    transform: translateY(-100vh) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

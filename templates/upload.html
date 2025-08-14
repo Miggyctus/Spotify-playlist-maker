@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Your Songs - Spotify Playlist Maker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <div class="container">
+        <a href="/" class="back-btn">←</a>
+        <div class="logo">📁</div>
+        <h1>Upload Your Songs</h1>
+        <p class="subtitle">Drop your .txt file or click to browse</p>
+        
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <div class="file-upload">
+                <div class="upload-area" onclick="document.getElementById('file-input').click()">
+                    <span class="upload-icon">📄</span>
+                    <div class="upload-text">Choose your song list file</div>
+                    <div class="upload-hint">Supports .txt files with song titles</div>
+                </div>
+                <input type="file" id="file-input" name="file" accept=".txt" required>
+                <div class="file-info" id="file-info">
+                    <div class="file-name" id="file-name"></div>
+                </div>
+            </div>
+            <button type="submit" class="create-btn" id="create-btn">
+                Create Spotify Playlist 🎵
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // File upload handling
+        const fileInput = document.getElementById('file-input');
+        const fileInfo = document.getElementById('file-info');
+        const fileName = document.getElementById('file-name');
+        const createBtn = document.getElementById('create-btn');
+        const uploadArea = document.querySelector('.upload-area');
+
+        fileInput.addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                fileName.textContent = file.name;
+                fileInfo.style.display = 'block';
+                createBtn.classList.add('active');
+                uploadArea.style.borderColor = '#1DB954';
+                uploadArea.style.background = 'linear-gradient(135deg, #f0fdf4, #dcfce7)';
+            }
+        });
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type === 'text/plain') {
+                fileInput.files = files;
+                const file = files[0];
+                fileName.textContent = file.name;
+                fileInfo.style.display = 'block';
+                createBtn.classList.add('active');
+                uploadArea.style.borderColor = '#1DB954';
+                uploadArea.style.background = 'linear-gradient(135deg, #f0fdf4, #dcfce7)';
+            }
+        });
+    </script>
+</body>
+</html>
